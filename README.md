@@ -2,6 +2,10 @@
 
 A redesign of the first screen a new brand sees in Spur after signing up. Made for Spur's Product Designer assignment by Ishaan Juyal. Not an official Spur product.
 
+**Live page:** https://strix18.github.io/spur-home-redesign/
+
+Compare [today's Home](https://strix18.github.io/spur-home-redesign/#today) with the [new one](https://strix18.github.io/spur-home-redesign/#before).
+
 ## The problem
 
 I signed up with my own rental site, easeyourlease.in, trained an agent, and skipped connecting a channel. Home then gave me several ways to connect, and they didn't agree. Checked on 28 December 2026:
