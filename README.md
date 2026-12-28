@@ -50,4 +50,4 @@ The dark bar at the top switches between today's Home and the three stages of th
 - Setup notes for WhatsApp and Instagram come from Spur's own pages. The notes for Live chat and Messenger are my assumptions.
 - Home has not been tested with other new users.
 
-Built with Claude Code, React and TypeScript. Font: Geist (SIL Open Font License). Icons: Lucide and Simple Icons.
+Built in React and TypeScript with the help of Claude Code. Font: Geist (SIL Open Font License). Icons: Lucide and Simple Icons.
