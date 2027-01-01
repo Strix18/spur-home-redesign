@@ -15,7 +15,7 @@ I signed up with my own rental site, easeyourlease.in, trained an agent, and ski
 | Banner: Connect a channel | Works. Opens a channel picker and says the 14-day trial starts when you connect |
 | Blue card: Connect WhatsApp | Dead end. The button on the next page is disabled, and the page says "Upgrade to a paid plan to connect channels" |
 | Red card: Choose a plan | Links to billing before the free trial has been used |
-| Channels: Manage | "We couldn't find that page" |
+| Channels: Manage | "We couldn't find that page". On the new Home each channel shows its state, its week and its own fix (see "a busy week", which uses made-up numbers) |
 | Resources: Team and Invite | Both open the same Users page. It says "1 seat left on your plan", while Home says "Unlimited on your plan" |
 
 So the smallest button works, and the most prominent WhatsApp button tells a new brand to pay. Below that, the page shows zeros, and the agent they just trained isn't there.

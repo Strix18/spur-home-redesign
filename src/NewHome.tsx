@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleAlert, LoaderCircle } from "lucide-react";
 import { AgentPreview } from "./AgentPreview";
-import { channelById, channels, samples, type ChannelId, type View } from "./data";
+import { channelById, channels, samples, waiting, week, type ChannelId, type View } from "./data";
 import { ChannelIcon } from "./icons";
 import { Team, type Invite } from "./Team";
 
@@ -127,6 +127,53 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
       {running}
     </main>
   );
+
+  if (stage === "busy") {
+    const sum = (k: "chats" | "byAgent" | "waiting") => week.reduce((n, w) => n + w[k], 0);
+    const unconnected = channels.filter((c) => !week.some((w) => w.id === c.id));
+    return (
+      <main className="page">
+        <div className="page-head">
+          <h1 ref={heading} tabIndex={-1}>{sum("waiting")} chats are waiting for you</h1>
+          <p>{agentName} answered {sum("byAgent")} of {sum("chats")} chats in the last 7 days. These are example numbers.</p>
+        </div>
+        <div className="split week">
+          <section className="card" aria-labelledby="week-title">
+            <div className="card-head"><h2 id="week-title">Channels</h2><span className="muted">Last 7 days</span></div>
+            <ul className="chan">
+              {week.map((w) => { const c = channelById(w.id); return (
+                <li key={w.id} className={w.problem ? "broken" : undefined}>
+                  <ChannelIcon id={w.id} />
+                  <div className="chan-name"><strong>{c.name}</strong><span className={`status ${w.problem ? "stop" : "live"}`}>{w.problem ? "Stopped" : "Connected"}</span></div>
+                  <dl>
+                    <div><dt>Chats</dt><dd>{w.chats}</dd></div>
+                    <div><dt>By your agent</dt><dd>{Math.round((w.byAgent / w.chats) * 100)}%</dd></div>
+                    <div><dt>Waiting</dt><dd>{w.waiting}</dd></div>
+                  </dl>
+                  {w.problem && <div className="fix"><p>{w.problem}</p><button type="button" className="btn primary" onClick={() => onElsewhere(`Reconnect ${c.name}`)}>Reconnect</button></div>}
+                </li>
+              ); })}
+              {unconnected.map((c) => (
+                <li key={c.id}><ChannelIcon id={c.id} /><div className="chan-name"><strong>{c.name}</strong><span className="muted">{c.does}</span></div>
+                  <button type="button" className="btn" aria-label={`Connect ${c.name}`} onClick={() => onElsewhere(`Connect ${c.name}`)}>Connect</button></li>
+              ))}
+            </ul>
+          </section>
+          <section className="card" aria-labelledby="waiting-title">
+            <div className="card-head"><h2 id="waiting-title">Waiting for you</h2><button type="button" className="link" onClick={() => onElsewhere("Inbox")}>Open inbox</button></div>
+            <ul className="rows">
+              {waiting.map((w) => (
+                <li key={w.text}><ChannelIcon id={w.id} /><span><strong>{w.text}</strong><span>{w.since}</span></span>
+                  <button type="button" className="btn" aria-label={`Reply: ${w.text}`} onClick={() => onElsewhere("Inbox")}>Reply</button></li>
+              ))}
+            </ul>
+          </section>
+        </div>
+        {team}
+        {running}
+      </main>
+    );
+  }
 
   return (
     <main className="page">

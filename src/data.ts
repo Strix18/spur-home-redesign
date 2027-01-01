@@ -1,4 +1,4 @@
-export type View = "today" | "before" | "connected" | "active";
+export type View = "today" | "before" | "connected" | "active" | "busy";
 export type ChannelId = "whatsapp" | "instagram" | "livechat" | "messenger";
 
 export interface Channel {
@@ -26,6 +26,18 @@ export const channels: Channel[] = [
 ];
 
 export const channelById = (id: ChannelId) => channels.find((c) => c.id === id)!;
+
+// Made-up numbers, to show Home once several channels are in use.
+export const week: { id: ChannelId; chats: number; byAgent: number; waiting: number; problem?: string }[] = [
+  { id: "whatsapp", chats: 128, byAgent: 117, waiting: 2 },
+  { id: "livechat", chats: 37, byAgent: 31, waiting: 1 },
+  { id: "instagram", chats: 46, byAgent: 40, waiting: 0, problem: "Your Instagram login expired, so new DMs aren't coming in." },
+];
+export const waiting: { id: ChannelId; text: string; since: string }[] = [
+  { id: "whatsapp", text: "Can I visit the flat this evening?", since: "Waiting 12 min" },
+  { id: "livechat", text: "Can two of us share the deposit?", since: "Waiting 25 min" },
+  { id: "whatsapp", text: "The booking page won't load", since: "Waiting 40 min" },
+];
 
 export interface Reply { text: string; link?: { label: string; href: string } }
 

@@ -5,7 +5,7 @@ import { Shell } from "./Shell";
 import { TodayHome } from "./TodayHome";
 
 const brand = "Ease Your Lease";
-const views: [View, string][] = [["today", "Today's Home"], ["before", "New: before connecting"], ["connected", "New: just connected"], ["active", "New: first conversation"]];
+const views: [View, string][] = [["today", "Today's Home"], ["before", "New: before connecting"], ["connected", "New: just connected"], ["active", "New: first conversation"], ["busy", "New: a busy week"]];
 const fromHash = (): View => views.find(([v]) => `#${v}` === location.hash)?.[0] ?? "before";
 
 export function App() {
@@ -37,7 +37,7 @@ export function App() {
         <span>Prototype</span>
         <div>{views.map(([v, label]) => <a key={v} href={`#${v}`} aria-current={v === view ? "page" : undefined}>{label}</a>)}</div>
       </nav>
-      <Shell workspace={view === "today" ? "Furnished Homes for Rent in Delhi NCR" : brand} plan={view === "connected" || view === "active" ? "Trial" : "Free"}
+      <Shell workspace={view === "today" ? "Furnished Homes for Rent in Delhi NCR" : brand} plan={view === "busy" ? "Paid plan" : view === "connected" || view === "active" ? "Trial" : "Free"}
         unread={0} onElsewhere={elsewhere}>
         {view === "today" ? <TodayHome /> : (
           <NewHome stage={view} connected={connected} brand={brand} onElsewhere={elsewhere}
