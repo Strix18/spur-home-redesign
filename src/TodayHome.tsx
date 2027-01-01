@@ -10,6 +10,7 @@ const outcomes = {
   plan: ["Wrong moment", "Opens billing, although the free trial hasn't been used yet."],
   manage: ["Dead end", "Opens a page that says: \"We couldn't find that page.\""],
   instagram: ["Works", "Opens Instagram settings with a working Connect button."],
+  seats: ["Two links, one page", "Team and Invite both open the same Users page. That page says \"1 seat left on your plan\", while Home says \"Unlimited on your plan\"."],
   other: ["Not checked", "I didn't follow this one while testing."],
 } as const;
 type Outcome = keyof typeof outcomes;
@@ -47,6 +48,9 @@ export function TodayHome() {
             <div className="card"><div className="card-head"><h3>Channels</h3><button type="button" className="link" onClick={show("manage")}>Manage</button></div>
               <ul className="rows">{list.map(([id, name, does, o]) => <li key={id}><ChannelIcon id={id} /><span><strong>{name}</strong><span>{does}</span></span><button type="button" className="link" aria-label={`Connect ${name}`} onClick={show(o)}>Connect</button></li>)}</ul></div>
           </div></section>
+        <section><h2>Resources</h2><div className="card seats"><span>Seats</span><strong>1</strong><p>Unlimited on your plan</p>
+          <div><button type="button" className="link" onClick={show("seats")}>Team</button><button type="button" className="btn" onClick={show("seats")}>Invite</button></div></div></section>
+        <p className="running"><span><b>Everything else is running.</b> Checked just now.</span></p>
       </main>
       <dialog ref={dialog} aria-labelledby="outcome-title">
         <h2 id="outcome-title">{title}</h2><p>{text}</p>

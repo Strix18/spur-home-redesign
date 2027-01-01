@@ -3,6 +3,7 @@ import { CircleAlert, LoaderCircle } from "lucide-react";
 import { AgentPreview } from "./AgentPreview";
 import { channelById, channels, samples, type ChannelId, type View } from "./data";
 import { ChannelIcon } from "./icons";
+import { Team, type Invite } from "./Team";
 
 interface Props {
   stage: Exclude<View, "today">;
@@ -20,6 +21,7 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
   const [picked, setPicked] = useState<ChannelId>("whatsapp");
   const [cancelled, setCancelled] = useState<ChannelId | null>(null);
   const [sending, setSending] = useState(false);
+  const [invited, setInvited] = useState<Invite[]>([]);
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
@@ -41,6 +43,10 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
   function cancel() { dialog.current?.close(); }
   function finish() { setCancelled(null); dialog.current?.close("done"); onConnected(picked); }
   function sendTest() { setSending(true); timer.current = window.setTimeout(onFirstMessage, 1100); }
+
+  const team = <Team invited={invited} onElsewhere={onElsewhere} onInvite={(i) => setInvited((all) => [...all, i])}
+    onRemove={(email) => setInvited((all) => all.filter((i) => i.email !== email))} />;
+  const running = <p className="running"><span><b>Spur is running normally.</b> Checked just now.</span></p>;
 
   if (stage === "before") return (
     <main className="page">
@@ -74,11 +80,11 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
         </section>
         <AgentPreview name={agentName} onRename={setAgentName} />
       </div>
+      {team}
       <div className="quiet">
         <p>Your results and unread messages will show here after your first conversation.</p>
         <div>
           <button type="button" className="link" onClick={() => onElsewhere("Get help connecting")}>Get help connecting</button>
-          <button type="button" className="link" onClick={() => onElsewhere("Invite a teammate")}>Invite a teammate</button>
           <button type="button" className="link" onClick={() => onElsewhere("Plans")}>See plans</button>
         </div>
       </div>
@@ -117,6 +123,8 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
         </section>
         <AgentPreview name={agentName} onRename={setAgentName} liveOn={live.name} />
       </div>
+      {team}
+      {running}
     </main>
   );
 
@@ -155,6 +163,8 @@ export function NewHome({ stage, connected, brand, onConnected, onFirstMessage, 
           </ul>
         </section>
       </div>
+      {team}
+      {running}
     </main>
   );
 }
